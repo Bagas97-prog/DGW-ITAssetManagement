@@ -1,0 +1,45 @@
+{
+  "id": "fc890914-b0de-4ff9-8904-655754c4dae3",
+  "name": "DGW-ITAssetManagement",
+  "publisher": "Bagas Tama",
+  "version": "1.0.0.3",
+  "brief": "",
+  "description": "",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+    {
+    "id": "ddf74605-30c4-4482-95d6-13d88419bc91",
+    "name": "ProjectDGW",
+    "publisher": "Gits Consulting",
+    "version": "1.2.4.66"
+  },
+    {
+    "id": "0257a6c8-a85c-471f-b63c-6b1de5eb5e67",
+    "name": "Dharma Guna Wibawa",
+    "publisher": "Bagas Tama",
+    "version": "1.0.6.7"
+  }
+],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "26.0.0.0",
+  "idRanges": [
+    {
+      "from": 50500,
+      "to": 50550
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": false,
+    "includeSourceInSymbolFile": false
+  },
+  "runtime": "15.0",
+  "features": [
+    "NoImplicitWith"
+  ]
+}
