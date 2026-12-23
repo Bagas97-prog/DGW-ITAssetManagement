@@ -39,15 +39,15 @@ page 50518 "Disposed IT Asset Lines"
                         DisHead: Record "Disposed IT Asset";
                         DIA: Record "Disposed IT Asset Lines";
                     begin
-                        DisHead.Reset();
-                        DisHead.SetRange("Entry No.", Rec."Entry No");
-                        if DisHead.FindFirst() then begin
-                            if DisHead."Bought by user" then begin
-                                DIA.Reset();
-                                DIA.SetRange("Entry No", Rec."Entry No");
-                                if DIA.Count >= 1 then Error('User tidak bisa beli lebih dari 1 asset');
-                            end;
-                        end;
+                        // DisHead.Reset();
+                        // DisHead.SetRange("Entry No.", Rec."Entry No");
+                        // if DisHead.FindFirst() then begin
+                        //     if DisHead."Bought by user" then begin
+                        //         DIA.Reset();
+                        //         DIA.SetRange("Entry No", Rec."Entry No");
+                        //         if DIA.Count >= 1 then Error('User tidak bisa beli lebih dari 1 asset');
+                        //     end;
+                        // end;
                         DIA.Reset();
                         DIA.SetRange("Label IT", Rec."Label IT");
                         DIA.SetFilter("Entry No", '<>%1', Rec."Entry No");

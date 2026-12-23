@@ -13,7 +13,7 @@ page 50515 "Posted IT Asset Management"
         {
             group("General")
             {
-                Editable = false;
+                Editable = EditAccess;
                 field("Current User"; Rec."Current User")
                 {
                     ApplicationArea = All;
@@ -106,7 +106,7 @@ page 50515 "Posted IT Asset Management"
                 ApplicationArea = Basic, Suite;
                 SubPageLink = "Entry No" = field("Entry No.");
                 UpdatePropagation = Both;
-                Editable = false;
+                Editable = EditAccess;
             }
             part(Apps; "IT Asset Installed App")
             {
@@ -151,14 +151,61 @@ page 50515 "Posted IT Asset Management"
                     end;
                 end;
             }
+            action(GrantAccess)
+            {
+                Caption = 'Grant Access';
+                Image = Lock;
+                ApplicationArea = All;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+
+                trigger OnAction()
+                var
+                    Authorization: Record "IT Asset Permission Access";
+                begin
+                    Commit();
+                    Authorization.Reset();
+                    Authorization.FindFirst();
+                    if Page.RunModal(Page::"IT Asset Permission Access", Authorization) = Action::LookupOK then begin
+                        if Authorization.Password <> '@Ventra26!' then
+                            Error('Wrong password.');
+                        Authorization.Reset();
+                        Authorization.FindFirst();
+                        Authorization.Init();
+                        Authorization.Password := '';
+                        Authorization."Session ID" := SessionId();
+                        Authorization."Authorize Date" := Today();
+                        Authorization."Authorized By" := UserId();
+                        Authorization.Modify();
+                        ChangeAccess();
+                        Message('Edit access granted.');
+                    end;
+                end;
+            }
         }
     }
     var
         Judul: Text[50];
+        EditAccess: Boolean;
+        Auth: Record "IT Asset Permission Access";
 
     trigger OnOpenPage()
     begin
         Judul := '';
         if Rec."Label IT" = '' then Judul := 'Draft' Else Judul := Rec."Label IT";
+        Auth.Reset();
+        if Auth.FindFirst() then begin
+            if (Today() = Auth."Authorize Date") AND (SessionId() = Auth."Session ID") then
+                EditAccess := true
+            else
+                EditAccess := false;
+        end;
+    end;
+
+    local procedure ChangeAccess()
+    begin
+        EditAccess := true;
+        CurrPage.Update();
     end;
 }

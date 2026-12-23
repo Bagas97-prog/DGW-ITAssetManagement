@@ -84,5 +84,9 @@ table 50511 "Disposed IT Asset"
             Clustered = true;
         }
     }
-
+    // trigger OnDelete()
+    // begin
+    //     if Rec.Status = Rec.Status::Posted then
+    //         Error('Cannot delete posted record');
+    // end;
 }

@@ -112,5 +112,4 @@ table 50512 "Disposed IT Asset Lines"
             Clustered = true;
         }
     }
-
 }
